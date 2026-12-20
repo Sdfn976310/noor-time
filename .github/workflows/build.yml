@@ -18,6 +18,16 @@ jobs:
         with:
           channel: stable
 
+      - name: Put files in the right folders
+        run: |
+          mkdir -p lib assets
+          for f in main core home setup prayer_service quran azkar qibla tasbih; do
+            if [ -f "$f.dart" ]; then mv "$f.dart" "lib/$f.dart"; fi
+          done
+          if [ -f hisn.json ]; then mv hisn.json assets/hisn.json; fi
+          echo "--- lib ---"; ls lib
+          echo "--- assets ---"; ls assets
+
       - name: Create Android project around our code
         run: |
           flutter create --org com.noortime --project-name noor_time --platforms android tmp_app
